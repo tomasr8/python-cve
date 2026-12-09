@@ -1,4 +1,6 @@
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from pythoncve.models import Severity, Tag
 from pythoncve.util import parse_cpython_version
@@ -6,12 +8,24 @@ from pythoncve.util import parse_cpython_version
 
 API_URL = "https://cve.circl.lu/api/cve/"
 
+# The API allows 20 requests/minute per IP for anonymous clients. On 429 the
+# retry sleeps for the duration given in Retry-After (falling back to
+# exponential backoff) instead of failing the whole run.
+session = requests.Session()
+session.headers["User-Agent"] = "pythoncve (+https://github.com/tomasr8/python-cve)"
+session.mount(
+    "https://",
+    HTTPAdapter(
+        max_retries=Retry(total=5, backoff_factor=2, status_forcelist=[429, 500, 502, 503, 504])
+    ),
+)
+
 
 def fetch_cve_data(
     cve: str,
 ) -> dict:
-    resp = requests.get(f"{API_URL}{cve}")
-    assert resp.status_code == 200, f"Failed to fetch CVE data for {cve}"
+    resp = session.get(f"{API_URL}{cve}", timeout=30)
+    resp.raise_for_status()
     return resp.json()
 
 
