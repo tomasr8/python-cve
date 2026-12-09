@@ -12052,7 +12052,7 @@
     "id": "PSF-2023-12",
     "cve": "CVE-2023-6507",
     "published": "2023-12-08T18:20:49.583000+00:00",
-    "modified": "2024-06-04T17:17:02.629000+00:00",
+    "modified": "2026-07-31T14:09:16.715000+00:00",
     "severity": {
       "name": "MEDIUM",
       "score": 6.1,
@@ -12063,8 +12063,56 @@
       "url": "https://github.com/python/cpython/issues/112334",
       "issue_number": "112334"
     },
-    "details": "An issue was found in CPython 3.12.0 `subprocess` module on POSIX platforms. The issue was fixed in CPython 3.12.1 and does not affect other stable releases.\n\nWhen using the `extra_groups=` parameter with an empty list as a value (ie `extra_groups=[]`) the logic regressed to not call `setgroups(0, NULL)` before calling `exec()`, thus not dropping the original processes' groups before starting the new process. There is no issue when the parameter isn't used or when any value is used besides an empty list.\n\nThis issue only impacts CPython processes run with sufficient privilege to make the `setgroups` system call (typically `root`).\n\n",
+    "details": "An issue was found in CPython 3.12.0 `subprocess` module on POSIX platforms. The issue was fixed in CPython 3.12.1 and does not affect other stable releases.\n\nWhen using the `extra_groups=` parameter with an empty list as a value (ie `extra_groups=[]`) the logic regressed to not call `setgroups(0, NULL)` before calling `exec()`, thus not dropping the original processes' groups before starting the new process. There is no issue when the parameter isn't used or when any value is used besides an empty list.\n\nThis issue only impacts CPython processes run with sufficient privilege to make the `setgroups` system call (typically `root`).",
     "affected_versions": [
+      [
+        [
+          3,
+          8,
+          0
+        ],
+        [
+          3,
+          8,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          9,
+          0
+        ],
+        [
+          3,
+          9,
+          25
+        ]
+      ],
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          18
+        ]
+      ],
       [
         [
           3,
@@ -12097,7 +12145,24 @@
       }
     ],
     "fixed_but_not_released": [],
-    "fixes_pending": []
+    "fixes_pending": [
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ]
+    ]
   },
   {
     "id": "PSF-2024-1",
@@ -13903,6 +13968,42 @@
       [
         [
           3,
+          9,
+          0
+        ],
+        [
+          3,
+          9,
+          25
+        ]
+      ],
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          18
+        ]
+      ],
+      [
+        [
+          3,
           12,
           0
         ],
@@ -13958,7 +14059,20 @@
       }
     ],
     "fixed_but_not_released": [],
-    "fixes_pending": []
+    "fixes_pending": [
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ]
+    ]
   },
   {
     "id": "PSF-2025-1",
@@ -14106,14 +14220,18 @@
   {
     "id": "PSF-2025-2",
     "cve": "CVE-2024-3220",
-    "published": "2025-02-14T16:18:00+00:00",
-    "modified": "2025-02-14T19:02:38+00:00",
+    "published": "2025-02-14T16:18:00.918000+00:00",
+    "modified": "2026-10-26T00:41:57.165000+00:00",
     "severity": {
       "name": "LOW",
       "score": 2.3,
       "version": "4.0"
     },
-    "issue": null,
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/159428",
+      "issue_number": "159428"
+    },
     "details": "There is a defect in the CPython standard library module \u201cmimetypes\u201d where on Windows the default list of known file locations are writable meaning other users can create invalid files to cause MemoryError to be raised on Python runtime startup or have file extensions be interpreted as the incorrect file type.\n\nThis defect is caused by the default locations of Linux and macOS platforms (such as \u201c/etc/mime.types\u201d) also being used on Windows, where they are user-writable locations (\u201cC:\\etc\\mime.types\u201d).\n\nTo work-around this issue a user can call mimetypes.init() with an empty list (\u201c[]\u201d) on Windows platforms to avoid using the default list of known file locations.",
     "affected_versions": [
       [
@@ -14137,7 +14255,7 @@
         [
           3,
           10,
-          20
+          22
         ]
       ],
       [
@@ -14149,35 +14267,105 @@
         [
           3,
           11,
+          17
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
           15
         ]
       ],
       [
         [
           3,
-          12,
+          13,
           0
         ],
         [
           3,
-          12,
-          13
+          13,
+          17
         ]
       ],
       [
         [
           3,
-          13,
+          14,
           0
         ],
         [
           3,
-          13,
-          12
+          14,
+          8
+        ]
+      ],
+      [
+        [
+          3,
+          15,
+          0
         ]
       ]
     ],
-    "fixed_in": [],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          11,
+          18
+        ],
+        "commits": [
+          "35dd324f6e30735162a68cde84bb04a169004325"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          16
+        ],
+        "commits": [
+          "2f00690fd5a75305e02c99628a41439179266f29"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          18
+        ],
+        "commits": [
+          "8d4286a3f41d36f42c4b4cf5c4451a5a8c23fe87"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          9
+        ],
+        "commits": [
+          "76f4555c4ff10f5dda58d6528c17787df41e256c"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          1
+        ],
+        "commits": [
+          "5550519259656cbb8eeac09e3dbc0d5c248a4dea"
+        ]
+      }
+    ],
     "fixed_but_not_released": [],
     "fixes_pending": [
       [
@@ -14187,18 +14375,6 @@
       [
         3,
         10
-      ],
-      [
-        3,
-        11
-      ],
-      [
-        3,
-        12
-      ],
-      [
-        3,
-        13
       ]
     ]
   },
@@ -14461,6 +14637,16 @@
         "commits": [
           "69b4387f78f413e8c47572a85b3478c47eba8142"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "9f69a58623bd01349a18ba0c7a9cb1dad6a51e8e"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -14604,6 +14790,16 @@
         ],
         "commits": [
           "9e0ac76d96cf80b49055f6d6b9a6763fb9215c2a"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "3612d8f51741b11f36f8fb0494d79086bac9390a"
         ]
       }
     ],
@@ -14749,6 +14945,16 @@
         "commits": [
           "9e0ac76d96cf80b49055f6d6b9a6763fb9215c2a"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "3612d8f51741b11f36f8fb0494d79086bac9390a"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -14892,6 +15098,16 @@
         ],
         "commits": [
           "9e0ac76d96cf80b49055f6d6b9a6763fb9215c2a"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "3612d8f51741b11f36f8fb0494d79086bac9390a"
         ]
       }
     ],
@@ -15037,6 +15253,16 @@
         "commits": [
           "9e0ac76d96cf80b49055f6d6b9a6763fb9215c2a"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "3612d8f51741b11f36f8fb0494d79086bac9390a"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -15181,6 +15407,16 @@
         "commits": [
           "9e0ac76d96cf80b49055f6d6b9a6763fb9215c2a"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "3612d8f51741b11f36f8fb0494d79086bac9390a"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -15324,6 +15560,16 @@
         "commits": [
           "d851f8e258c7328814943e923a7df81bca15df4b"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "6eb6c5dbfb528bd07d77b60fd71fd05d81d45c41"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -15466,6 +15712,16 @@
         ],
         "commits": [
           "fbc2a0ca9ac8aff6887f8ddf79b87b4510277227"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "7040aa54f14676938970e10c5f74ea93cd56aa38"
         ]
       }
     ],
@@ -15617,6 +15873,16 @@
         "commits": [
           "d11e69d6203080e3ec450446bfed0516727b85c3"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "162997bb70e067668c039700141770687bc8f267"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -15755,6 +16021,16 @@
         "commits": [
           "631ba3407e3348ccd56ce5160c4fb2c5dc5f4d84"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "f029e8db626ddc6e3a3beea4eff511a71aaceb5c"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -15883,6 +16159,16 @@
         "commits": [
           "4ce27904b597c77d74dd93f2c912676021a99155"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "5a4c4a033a4a54481be6870aa1896fad732555b5"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -16010,6 +16296,16 @@
         ],
         "commits": [
           "b64441e4852383645af5b435411a6f849dd1b4cb"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "694922cf40aa3a28f898b5f5ee08b71b4922df70"
         ]
       }
     ],
@@ -16166,6 +16462,18 @@
           "27648a1818749ef44c420afe6173af6868715437",
           "41f468786762348960486c166833a218a0a436af"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "08d8e18ad81cd45bc4a27d6da478b51ea49486e4",
+          "57937a8e5e293f0dcba5115f7b7a11b1e0c9a273",
+          "8d2d7bb2e754f8649a68ce4116271a4932f76907"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -16298,6 +16606,16 @@
         ],
         "commits": [
           "61614a5e5056e4f61ced65008d4576f3df34acb6"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "17d1490aa97bd6b98a42b1a9b324ead84e7fd8a2"
         ]
       }
     ],
@@ -16432,6 +16750,16 @@
         "commits": [
           "05356b1cc153108aaf27f3b72ce438af4aa218c0"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "f25509e78e8be6ea73c811ac2b8c928c28841b9f"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -16440,8 +16768,8 @@
   {
     "id": "PSF-2026-3",
     "cve": "CVE-2025-15366",
-    "published": "2026-01-20T21:40:24+00:00",
-    "modified": "2026-01-20T22:27:50+00:00",
+    "published": "2026-01-20T21:40:24.938000+00:00",
+    "modified": "2026-07-09T17:20:02.394000+00:00",
     "severity": {
       "name": "MEDIUM",
       "score": 5.9,
@@ -16463,7 +16791,7 @@
         [
           3,
           10,
-          19
+          22
         ]
       ],
       [
@@ -16475,47 +16803,79 @@
         [
           3,
           11,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
           14
         ]
       ],
       [
         [
           3,
-          12,
-          0
-        ],
-        [
-          3,
-          12,
-          12
-        ]
-      ],
-      [
-        [
-          3,
-          13,
-          0
-        ],
-        [
-          3,
-          13,
-          11
-        ]
-      ],
-      [
-        [
-          3,
           14,
           0
         ],
         [
           3,
           14,
-          2
+          6
         ]
       ]
     ],
-    "fixed_in": [],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          13,
+          15
+        ],
+        "commits": [
+          "71926d943c05bde79bd2a866933103541d91b6a2"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          7
+        ],
+        "commits": [
+          "298182272a740ce2016aee2f54acbd0bba1944c1"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "6262704b134db2a4ba12e85ecfbd968534f28b45",
+          "f2cd7ef89aa8a0dcbc7283bbd39548b76f2a736a"
+        ]
+      }
+    ],
     "fixed_but_not_released": [],
     "fixes_pending": [
       [
@@ -16529,14 +16889,6 @@
       [
         3,
         12
-      ],
-      [
-        3,
-        13
-      ],
-      [
-        3,
-        14
       ]
     ]
   },
@@ -16618,7 +16970,18 @@
         ]
       ]
     ],
-    "fixed_in": [],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "b234a2b67539f787e191d2ef19a7cbdce32874e7"
+        ]
+      }
+    ],
     "fixed_but_not_released": [],
     "fixes_pending": [
       [
@@ -16771,6 +17134,16 @@
         "commits": [
           "712452e6f1d4b9f7f8c4c92ebfcaac1705faa440"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "95746b3a13a985787ef53b977129041971ed7f70"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -16901,30 +17274,46 @@
       {
         "version": [
           3,
+          13,
+          13
+        ],
+        "commits": [
+          "83ecd18779f286d872f68bfce175651e407d9fff"
+        ]
+      },
+      {
+        "version": [
+          3,
           14,
           3
         ],
         "commits": [
           "23e3c0ae867cca0130e441e776c9955b9027c510"
         ]
-      }
-    ],
-    "fixed_but_not_released": [
-      {
-        "branch": [
-          3,
-          13
-        ],
-        "commit": "83ecd18779f286d872f68bfce175651e407d9fff"
       },
       {
-        "branch": [
+        "version": [
           3,
-          14
+          14,
+          4
         ],
-        "commit": "bfba660085767f8c2d582134e9d511a85eda04cf"
+        "commits": [
+          "bfba660085767f8c2d582134e9d511a85eda04cf"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "66da7bf6fe7b81e3ecc9c0a25bd47d4616c8d1a6",
+          "f7fceed79ca1bceae8dbe5ba5bc8928564da7211"
+        ]
       }
     ],
+    "fixed_but_not_released": [],
     "fixes_pending": []
   },
   {
@@ -16953,7 +17342,7 @@
         [
           3,
           10,
-          20
+          22
         ]
       ],
       [
@@ -16965,7 +17354,7 @@
         [
           3,
           11,
-          15
+          18
         ]
       ],
       [
@@ -16977,7 +17366,7 @@
         [
           3,
           12,
-          13
+          16
         ]
       ],
       [
@@ -17019,6 +17408,18 @@
         ],
         "commits": [
           "fd17ee026fa9b67f6288cbafe374a3e479fe03a5"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "13360efd385d1a7d0659beba03787ea3d063ef9b",
+          "9060b4abbe475591b6230b23c2afefeff26fcca5",
+          "e95e783dff443b68e8179fdb57737025bf02ba76"
         ]
       }
     ],
@@ -17166,6 +17567,16 @@
         "commits": [
           "7877fe424415bc4a13045e62a90a7277413d8cb9"
         ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "052e55e7d44718fe46cbba0ca995cb8fcc359413"
+        ]
       }
     ],
     "fixed_but_not_released": [],
@@ -17175,7 +17586,7 @@
     "id": "PSF-2026-9",
     "cve": "CVE-2026-2297",
     "published": "2026-03-04T22:10:43.297000+00:00",
-    "modified": "2026-03-04T22:14:56.190000+00:00",
+    "modified": "2026-08-05T00:37:29.915000+00:00",
     "severity": {
       "name": "MEDIUM",
       "score": 5.7,
@@ -17249,43 +17660,76 @@
         ]
       ]
     ],
-    "fixed_in": [],
-    "fixed_but_not_released": [
+    "fixed_in": [
       {
-        "branch": [
+        "version": [
           3,
-          13
+          10,
+          21
         ],
-        "commit": "482d6f8bdba9da3725d272e8bb4a2d25fb6a603e"
+        "commits": [
+          "876858c9f65d9ab656c7fa639f268ce7856d89dd"
+        ]
       },
       {
-        "branch": [
+        "version": [
           3,
+          11,
+          16
+        ],
+        "commits": [
+          "69ddd9bb2cc4bd69b1565647c18659c6a789ccd9"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
           14
         ],
-        "commit": "e58e9802b9bec5cdbf48fc9bf1da5f4fda482e86"
+        "commits": [
+          "c70adad78caeeea33f92f560ecb93331ca11bf66"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          13
+        ],
+        "commits": [
+          "482d6f8bdba9da3725d272e8bb4a2d25fb6a603e"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          4
+        ],
+        "commits": [
+          "e58e9802b9bec5cdbf48fc9bf1da5f4fda482e86"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "a51b1b512de1d56b3714b65628a2eae2b07e535e"
+        ]
       }
     ],
-    "fixes_pending": [
-      [
-        3,
-        10
-      ],
-      [
-        3,
-        11
-      ],
-      [
-        3,
-        12
-      ]
-    ]
+    "fixed_but_not_released": [],
+    "fixes_pending": []
   },
   {
     "id": "PSF-2026-10",
     "cve": "CVE-2025-13462",
     "published": "2026-03-12T17:59:26.620000+00:00",
-    "modified": "2026-03-19T18:05:48.721000+00:00",
+    "modified": "2026-06-04T14:02:48.304000+00:00",
     "severity": {
       "name": "LOW",
       "score": 2,
@@ -17359,43 +17803,76 @@
         ]
       ]
     ],
-    "fixed_in": [],
-    "fixed_but_not_released": [
+    "fixed_in": [
       {
-        "branch": [
+        "version": [
           3,
-          13
+          10,
+          21
         ],
-        "commit": "ae99fe3a33b43e303a05f012815cef60b611a9c7"
+        "commits": [
+          "72dde1016493c52abe857fc4a7bf6c40138b4114"
+        ]
       },
       {
-        "branch": [
+        "version": [
           3,
+          11,
+          16
+        ],
+        "commits": [
+          "9a23b753552afa28e3a2f4d8863572fc66479406"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
           14
         ],
-        "commit": "7ad3093d76a748af55bdb1d2e8aad3638163b017"
+        "commits": [
+          "d10950739a78f54d0718d88fb5a868374603c084"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          13
+        ],
+        "commits": [
+          "ae99fe3a33b43e303a05f012815cef60b611a9c7"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          4
+        ],
+        "commits": [
+          "7ad3093d76a748af55bdb1d2e8aad3638163b017"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "42d754e34c06e57ad6b8e7f92f32af679912d8ab"
+        ]
       }
     ],
-    "fixes_pending": [
-      [
-        3,
-        10
-      ],
-      [
-        3,
-        11
-      ],
-      [
-        3,
-        12
-      ]
-    ]
+    "fixed_but_not_released": [],
+    "fixes_pending": []
   },
   {
     "id": "PSF-2026-11",
     "cve": "CVE-2026-3644",
     "published": "2026-03-16T17:37:31.344000+00:00",
-    "modified": "2026-03-16T18:25:55.021000+00:00",
+    "modified": "2026-08-05T00:37:01.430000+00:00",
     "severity": {
       "name": "MEDIUM",
       "score": 6,
@@ -17469,43 +17946,76 @@
         ]
       ]
     ],
-    "fixed_in": [],
-    "fixed_but_not_released": [
+    "fixed_in": [
       {
-        "branch": [
+        "version": [
           3,
-          13
+          10,
+          21
         ],
-        "commit": "d16ecc6c3626f0e2cc8f08c309c83934e8a979dd"
+        "commits": [
+          "556aa098e738b127c714866f819b4abe2f7593d8"
+        ]
       },
       {
-        "branch": [
+        "version": [
           3,
+          11,
+          16
+        ],
+        "commits": [
+          "dae4b1a21f8df4570e30986affd61bbe4ade4cef"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
           14
         ],
-        "commit": "62ceb396fcbe69da1ded3702de586f4072b590dd"
+        "commits": [
+          "3974092b037f9a3b000fb15b48ea61ce3b25d330"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          13
+        ],
+        "commits": [
+          "d16ecc6c3626f0e2cc8f08c309c83934e8a979dd"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          4
+        ],
+        "commits": [
+          "62ceb396fcbe69da1ded3702de586f4072b590dd"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "57e88c1cf95e1481b94ae57abe1010469d47a6b4"
+        ]
       }
     ],
-    "fixes_pending": [
-      [
-        3,
-        10
-      ],
-      [
-        3,
-        11
-      ],
-      [
-        3,
-        12
-      ]
-    ]
+    "fixed_but_not_released": [],
+    "fixes_pending": []
   },
   {
     "id": "PSF-2026-12",
     "cve": "CVE-2026-4224",
     "published": "2026-03-16T17:52:26.639000+00:00",
-    "modified": "2026-03-16T18:21:11.567000+00:00",
+    "modified": "2026-08-05T00:36:58.114000+00:00",
     "severity": {
       "name": "MEDIUM",
       "score": 6,
@@ -17579,54 +18089,83 @@
         ]
       ]
     ],
-    "fixed_in": [],
-    "fixed_but_not_released": [
+    "fixed_in": [
       {
-        "branch": [
+        "version": [
           3,
-          13
+          10,
+          21
         ],
-        "commit": "196edfb06a7458377d4d0f4b3cd41724c1f3bd4a"
+        "commits": [
+          "af856a7177326ac25d9f66cc6dd28b554d914fee"
+        ]
       },
       {
-        "branch": [
+        "version": [
           3,
+          11,
+          16
+        ],
+        "commits": [
+          "642865ddf4b232da1f3b1f7abcfa3254c4bfe785"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
           14
         ],
-        "commit": "e0a8a6da90597a924b300debe045cdb4628ee1f3"
+        "commits": [
+          "24ce88b285f56ee11626cf5e472af3cd8cc7c621"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          13
+        ],
+        "commits": [
+          "196edfb06a7458377d4d0f4b3cd41724c1f3bd4a"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          4
+        ],
+        "commits": [
+          "e0a8a6da90597a924b300debe045cdb4628ee1f3"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "eb0e8be3a7e11b87d198a2c3af1ed0eccf532768"
+        ]
       }
     ],
-    "fixes_pending": [
-      [
-        3,
-        10
-      ],
-      [
-        3,
-        11
-      ],
-      [
-        3,
-        12
-      ]
-    ]
+    "fixed_but_not_released": [],
+    "fixes_pending": []
   },
   {
     "id": "PSF-2026-13",
     "cve": "CVE-2026-3479",
     "published": "2026-03-18T18:13:42.288000+00:00",
-    "modified": "2026-03-19T18:07:58.305000+00:00",
-    "severity": {
-      "name": "LOW",
-      "score": 2.1,
-      "version": "4.0"
-    },
+    "modified": "2026-04-07T22:01:35.724000+00:00",
+    "severity": null,
     "issue": {
       "type": "github",
       "url": "https://github.com/python/cpython/issues/146121",
       "issue_number": "146121"
     },
-    "details": "pkgutil.get_data() did not validate the resource argument as documented, allowing path traversals.",
+    "details": "DISPUTED: The project has clarified that the documentation was incorrect, and that pkgutil.get_data() has the same security model as open(). The documentation has been updated to clarify this point. There is no vulnerability in the function if following the intended security model.\n\npkgutil.get_data() did not validate the resource argument as documented, allowing path traversals.",
     "affected_versions": [
       [
         [
@@ -17637,7 +18176,7 @@
         [
           3,
           10,
-          20
+          22
         ]
       ],
       [
@@ -17649,7 +18188,7 @@
         [
           3,
           11,
-          15
+          18
         ]
       ],
       [
@@ -17661,7 +18200,7 @@
         [
           3,
           12,
-          13
+          16
         ]
       ],
       [
@@ -17689,7 +18228,39 @@
         ]
       ]
     ],
-    "fixed_in": [],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          13,
+          13
+        ],
+        "commits": [
+          "5af6ce3e7b643a30a02d22245c1e3f4a8bc0a1fe"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          4
+        ],
+        "commits": [
+          "d786d59a8f7196bb630100a869f28ad13436b59c"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "bcdf231946b1da8bdfbab4c05539bb0cc964a1c7",
+          "cf59bf76470f3d75ad47d80ffb8ce76b64b5e943"
+        ]
+      }
+    ],
     "fixed_but_not_released": [],
     "fixes_pending": [
       [
@@ -17703,14 +18274,6 @@
       [
         3,
         12
-      ],
-      [
-        3,
-        13
-      ],
-      [
-        3,
-        14
       ]
     ]
   },
@@ -17718,7 +18281,7 @@
     "id": "PSF-2026-14",
     "cve": "CVE-2026-4519",
     "published": "2026-03-20T15:08:32.576000+00:00",
-    "modified": "2026-03-24T19:03:47.279000+00:00",
+    "modified": "2026-04-07T22:01:57.205000+00:00",
     "severity": {
       "name": "HIGH",
       "score": 7,
@@ -17792,41 +18355,4752 @@
         ]
       ]
     ],
-    "fixed_in": [],
-    "fixed_but_not_released": [
+    "fixed_in": [
       {
-        "branch": [
+        "version": [
           3,
-          10
+          10,
+          21
         ],
-        "commit": "ad4d5ba32af4d80b0dfa2ba9d8203bfb219e60a5"
+        "commits": [
+          "591ed890270c5697b013bf637029fb3e6cd2d73e",
+          "ad4d5ba32af4d80b0dfa2ba9d8203bfb219e60a5"
+        ]
       },
       {
-        "branch": [
+        "version": [
           3,
-          11
+          11,
+          16
         ],
-        "commit": "ceac1efc66516ac387eef2c9a0ce671895b44f03"
+        "commits": [
+          "96fc5048605863c7b6fd6289643feb0e97edd96c",
+          "ceac1efc66516ac387eef2c9a0ce671895b44f03"
+        ]
       },
       {
-        "branch": [
+        "version": [
           3,
-          13
-        ],
-        "commit": "43fe06b96f6a6cf5cfd5bdab20b8649374956866"
-      },
-      {
-        "branch": [
-          3,
+          12,
           14
         ],
-        "commit": "9669a912a0e329c094e992204d6bdb8787024d76"
+        "commits": [
+          "cbba6119391112aba9c5aebf7b94aea447922c48",
+          "cc023511238ad93ecc8796157c6f9139a2bb2932"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          13
+        ],
+        "commits": [
+          "43fe06b96f6a6cf5cfd5bdab20b8649374956866",
+          "89bfb8e5ed3c7caa241028f1a4eac5f6275a46a4"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          4
+        ],
+        "commits": [
+          "594b5a05dc9913880ac92eded440defbf32a28d1",
+          "9669a912a0e329c094e992204d6bdb8787024d76"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "3681d47a440865aead912a054d4599087b4270dd",
+          "82a24a4442312bdcfc4c799885e8b3e00990f02b"
+        ]
       }
     ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-15",
+    "cve": "CVE-2026-1502",
+    "published": "2026-04-10T17:54:44.121000+00:00",
+    "modified": "2026-06-30T15:12:43.900000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 5.7,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/146211",
+      "issue_number": "146211"
+    },
+    "details": "CR/LF bytes were not rejected by HTTP client proxy tunnel headers or host.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          13
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "58703ec1bdd1eb075e8b01a0c427683ce594dd3e"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "56b7100b04e44ea27989242b176beb8f016b2c53"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "c00c386faa579ad71196d33408644478488e43ec"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          14
+        ],
+        "commits": [
+          "9e071c9b28c17f347f81b388a003d4eeb3c7a8dd"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          5
+        ],
+        "commits": [
+          "b1cf9016335cb637c5a425032e8274a224f4b2ed"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "05ed7ce7ae9e17c23a04085b2539fe6d6d3cef69"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-16",
+    "cve": "CVE-2026-3446",
+    "published": "2026-04-10T18:17:35.045000+00:00",
+    "modified": "2026-04-10T18:26:41.904000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 6,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/145264",
+      "issue_number": "145264"
+    },
+    "details": "When calling base64.b64decode() or related functions the decoding process would stop after encountering the first padded quad regardless of whether there was more information to be processed. This can lead to data being accepted which may be processed differently by other implementations. Use \"validate=True\" to enable stricter processing of base64 data.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          12
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          3
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          13,
+          13
+        ],
+        "commits": [
+          "1f9958f909c1b41a4ffc0b613ef8ec8fa5e7c474"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          4
+        ],
+        "commits": [
+          "e31c55121620189a0d1a07b689762d8ca9c1b7fa"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "4561f6418a691b3e89aef0901f53fe0dfb7f7c0e"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
     "fixes_pending": [
       [
         3,
+        10
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        3,
         12
+      ]
+    ]
+  },
+  {
+    "id": "PSF-2026-17",
+    "cve": "CVE-2026-4786",
+    "published": "2026-04-13T21:52:19.036000+00:00",
+    "modified": "2026-08-05T00:36:43.531000+00:00",
+    "severity": {
+      "name": "HIGH",
+      "score": 7,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/148169",
+      "issue_number": "148169"
+    },
+    "details": "Mitgation of\u00a0CVE-2026-4519 was incomplete. If the URL contained \"%action\" the mitigation could be bypassed for certain browser types the \"webbrowser.open()\" API could have commands injected into the underlying shell. See\u00a0CVE-2026-4519 for details.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          13
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "c5767a72838a8dda9d6dc5d3558075b055c56bca"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "f4654824ae0850ac87227fb270f9057477946769"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "a4d3edf3a6ecfde504d02126410d2a65a859b744"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          14
+        ],
+        "commits": [
+          "d6d68494be70bdbda20f89f83801ba52ec37daa4"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          5
+        ],
+        "commits": [
+          "28b4ad38067bbdad34edfcd03ad2de5f06387e53"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "d22922c8a7958353689dc4763dd72da2dea03fff"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-18",
+    "cve": "CVE-2026-6100",
+    "published": "2026-04-13T17:15:47.606000+00:00",
+    "modified": "2026-08-05T00:36:35.876000+00:00",
+    "severity": {
+      "name": "CRITICAL",
+      "score": 9.1,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/148395",
+      "issue_number": "148395"
+    },
+    "details": "Use-after-free (UAF) was possible in the `lzma.LZMADecompressor`, `bz2.BZ2Decompressor`, and `gzip.GzipFile` when a memory allocation fails with a `MemoryError` and the decompression instance is re-used. This scenario can be triggered if the process is under memory pressure. The fix cleans up the dangling pointer in this specific error condition.\n\nThe vulnerability is only present if the program re-uses decompressor instances across multiple decompression calls even after a `MemoryError` is raised during decompression. Using the helper functions to one-shot decompress data such as `lzma.decompress()`, `bz2.decompress()`, `gzip.decompress()`, and `zlib.decompress()` are not affected as a new decompressor instance is used per call. If the decompressor instance is not re-used after an error condition, this usage is similarly not vulnerable.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          13
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "47128e64f98c3a20271138a98c2922bea2a3ee0e"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "e20c6c9667c99ecaab96e1a2b3767082841ffc8b"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "ea8d735eb084cf8cc021df1a30e90d10a8f052e3"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          14
+        ],
+        "commits": [
+          "c3cf71c3366fe49acb776a639405c0eea6169c20"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          5
+        ],
+        "commits": [
+          "6a5f79c8d7bbf22b083b240910c7a8781a59437d"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "8fc66aef6d7b3ae58f43f5c66f9366cc8cbbfcd2"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-19",
+    "cve": "CVE-2026-5713",
+    "published": "2026-04-14T15:11:51.122000+00:00",
+    "modified": "2026-06-10T18:58:12.898000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 5.3,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/148178",
+      "issue_number": "148178"
+    },
+    "details": "The \"profiling.sampling\" module (Python 3.15+) and \"asyncio introspection capabilities\" (3.14+, \"python -m asyncio ps\" and \"python -m asyncio pstree\") features could be used to read and write addresses in a privileged process if that process connected to a malicious or \"infected\" Python process via the remote debugging feature. This vulnerability requires persistently and repeatedly connecting to the process to be exploited, even after the connecting process crashes with high likelihood due to ASLR.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          4
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          14,
+          5
+        ],
+        "commits": [
+          "316f6265b7f9ca4ffed5346b747475ef1943f35d"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "289fd2c97a7e5aecb8b69f94f5e838ccfeee7e67"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": [
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        3,
+        13
+      ]
+    ]
+  },
+  {
+    "id": "PSF-2026-20",
+    "cve": "CVE-2026-3298",
+    "published": "2026-04-21T14:45:01.919000+00:00",
+    "modified": "2026-08-10T00:23:44.430000+00:00",
+    "severity": {
+      "name": "HIGH",
+      "score": 8.8,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/148808",
+      "issue_number": "148808"
+    },
+    "details": "The method \"sock_recvfrom_into()\" of \"asyncio.ProacterEventLoop\" (Windows only) was missing a boundary check for the data buffer when using nbytes parameter. This allowed for an out-of-bounds buffer write if data was larger than the buffer size. Non-Windows platforms are not affected.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          13
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "f5ca38739241fe7a40a4b116d5a8a1364dd6fea7"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "6c8b85b3f1d83d5697ec19880960e1eacee56688"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          14
+        ],
+        "commits": [
+          "95633d2aad4721e25e4dfd9f43dfb6e1edcbd741"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          5
+        ],
+        "commits": [
+          "27522b7d6e6588f03e61099dd858cd5a9314e2f2"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "1274766d3c29007ab77245a72abbf8dce2a9db4d"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": [
+      [
+        3,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "PSF-2026-21",
+    "cve": "CVE-2026-6019",
+    "published": "2026-04-22T19:28:08.720000+00:00",
+    "modified": "2026-04-29T15:31:09.049000+00:00",
+    "severity": {
+      "name": "LOW",
+      "score": 2.1,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/90309",
+      "issue_number": "90309"
+    },
+    "details": "http.cookies.Morsel.js_output() returns an inline <script> snippet and only escapes \" for JavaScript string context. It does not neutralize the HTML parser-sensitive sequence </script> inside the generated script element. Mitigation base64-encodes the cookie value to disallow escaping using cookie value.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          13
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          13,
+          14
+        ],
+        "commits": [
+          "3c59b8b53fc75c7f9578d16fb8201ceb43e8f76c"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          5
+        ],
+        "commits": [
+          "f795e042043dfe26c42e1971d4502c1cdc4c65b8"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "76b3923d688c0efc580658476c5f525ec8735104"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": [
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        3,
+        12
+      ]
+    ]
+  },
+  {
+    "id": "PSF-2026-22",
+    "cve": "CVE-2026-3087",
+    "published": "2026-04-27T20:46:43.201000+00:00",
+    "modified": "2026-08-10T14:23:20.891000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 6,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/146581",
+      "issue_number": "146581"
+    },
+    "details": "If `shutil.unpack_archive()` is given a ZIP archive with an absolute Windows path containing a drive (`C:\\\\...`) then the archive will be extracted outside the target directory which is different than other operating systems. Only Windows is affected by this vulnerability.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          13
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "1071290169f85c09cf767c1099564a9426cdc7e8"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "7ef7dd0a74f47facd1fadcbc77f8fb03beb5eb4d"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "a6650a2cdf0c49fb8ce0c982903aa2aa274beefe"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          14
+        ],
+        "commits": [
+          "8ee6aff14054b37b53e47194a2fa313e98163c94",
+          "ab5ef98af693bded74a738570e81ea70abef2840"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          5
+        ],
+        "commits": [
+          "b01e594fbe754a960212f908d047294e880b52fd"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          6
+        ],
+        "commits": [
+          "8e13025747e1ca72e86d1f35637123f9c306f0cb"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "65b255416ae217bf0e22085be3c1976cea18bd8c",
+          "fc829e88753858c8ac669594bf0093f44948c0f4"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-23",
+    "cve": "CVE-2026-7210",
+    "published": "2026-05-11T17:19:09.784000+00:00",
+    "modified": "2026-08-14T00:28:32.364000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 6.3,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/149018",
+      "issue_number": "149018"
+    },
+    "details": "`xml.parsers.expat` and `xml.etree.ElementTree` use insufficient entropy for Expat hash-flooding protection, which allows a crafted XML document to trigger hash flooding.\\r\\n\\r\\nFully mitigating this vulnerability requires both updating libexpat to 2.8.0 or later and applying this patch.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          21
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          5
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          22
+        ],
+        "commits": [
+          "ea70712d1a8508e14e9677d44f838dab04dc0286"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "cbaecf9f16da611a646d507c1cbca265c588fc56"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "e37df2a6a71d6538698e2d3188a7c345b827640b"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          14
+        ],
+        "commits": [
+          "fc9b11ff49cbc82e6f917d07a61517a2b5f3145f"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          6
+        ],
+        "commits": [
+          "eeea765cb9d8f1fc3d8918b272ac3c477983f27a"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "3573b3b1ecbd99030a0b18658e1bfece771b2566"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-24",
+    "cve": "CVE-2026-8328",
+    "published": "2026-05-13T20:14:33.751000+00:00",
+    "modified": "2026-06-30T15:09:29.230000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 5.9,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/87451",
+      "issue_number": "87451"
+    },
+    "details": "The ftpcp() function in Lib/ftplib.py was not updated when \nCVE-2021-4189 was fixed. While makepasv() was patched to replace \nserver-supplied PASV host addresses with the actual peer address \n(getpeername()[0]), ftpcp() still calls parse227() directly and passes \nthe raw attacker-controllable IP address and port to target.sendport(). This patch is related to\u00a0CVE-2021-4189.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          5
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "2bbcf3fb7a420a05605576c0f9468d4675381b5f"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "ef12d0dc824baccf737bba1458e5eed3d1e0fceb"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "c88704431ea3248ca769384c13856330976fac1d"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          14
+        ],
+        "commits": [
+          "bb3446dda6c49b32e67c11dbbbf221b40be00763"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          6
+        ],
+        "commits": [
+          "7d95a1dc7382b55cba7fdd6a110336077584a4f0"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "5dadc64673ce875ebfb24163907777dae0f6ca06"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-25",
+    "cve": "CVE-2026-3276",
+    "published": "2026-06-03T14:29:39.727000+00:00",
+    "modified": "2026-08-11T00:23:36.693000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 6.3,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/149079",
+      "issue_number": "149079"
+    },
+    "details": "unicodedata.normalize() can take excessive CPU time when processing\nspecially crafted Unicode input containing long runs of combining characters\nwith alternating Canonical Combining Class values.\nThis affects all normalization forms.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          5
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "db744c0776c1d5dd11aaa70eff2a6993c408bacc"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "e322a1857084d521f79f45181b776f62e6acfc2c"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "d3ab945af25b28dfe13ac6cb40c124a01b33ce1f"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          14
+        ],
+        "commits": [
+          "ba785b88add96acbf403d65cb157fb2743a33a32"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          6
+        ],
+        "commits": [
+          "6b505d1f41f8f3ea0fe5a4786d3a8fff1875cfc0"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "c5512bd7c1dc28055660565275012766941d3066"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-26",
+    "cve": "CVE-2026-7774",
+    "published": "2026-06-04T14:21:23.904000+00:00",
+    "modified": "2026-07-07T16:59:55.298000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 6.9,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/149486",
+      "issue_number": "149486"
+    },
+    "details": "tarfile.data_filter could be bypassed using crafted link entries, including symlinks with empty or directory-like names, to redirect later archive members outside the intended extraction directory. This allowed a malicious tar archive to cause tarfile.extractall() to write files outside the destination directory, subject to the permissions of the extracting process.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          5
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "c063191cb7f9170f9565e305f8aa2b79ab2bf609"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "10a13bee3c24f9c62b602e696334ff2272a40efc"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "0d28f5e46e151718972dfabd91205444d0037b6d"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          14
+        ],
+        "commits": [
+          "0478bd83d82b255e0f29f613367a59d261e7eaa2"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          6
+        ],
+        "commits": [
+          "74cca9a92fb7d653e404843a56b8bdc7b0afdbbf"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "5cf47a248c35c375d610b87b2f72fd1ed454b558"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-27",
+    "cve": "CVE-2026-9669",
+    "published": "2026-06-08T22:01:15.420000+00:00",
+    "modified": "2026-08-11T00:22:08.912000+00:00",
+    "severity": {
+      "name": "HIGH",
+      "score": 8.2,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/150599",
+      "issue_number": "150599"
+    },
+    "details": "bz2.BZ2Decompressor objects could be reused after a decompression error. If an application caught the resulting OSError and retried with the same decompressor, crafted input could cause the decompressor to resume from an invalid internal state and perform out-of-bounds writes to a stack buffer. This could crash the process when processing untrusted data.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          5
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "938ec030e90c5e53f1faac6fab1643f14e4f4a79"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "1ba6135eae75ad8413413caeeedb56ae72320636"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "991e6cf86496718c4ef00b362d640e00cb5c85b2"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          14
+        ],
+        "commits": [
+          "619a12b2e545391dc436b3af79dda22337382a6f"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          6
+        ],
+        "commits": [
+          "157a5df8cb5d82b33f918a7489e72ce95ceb12b6"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "d3ca26983dfbccdf609f24ff5877dc3118e4702d"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-28",
+    "cve": "CVE-2026-12003",
+    "published": "2026-06-16T15:18:42.998000+00:00",
+    "modified": "2026-08-11T00:24:15.998000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 5.3,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/151544",
+      "issue_number": "151544"
+    },
+    "details": "To allow builds of Python to be run from an in-tree layout (rather than\nan installed file layout), the VPATH variable is defined at build time\nand used to locate certain landmarks - specifically,\nModules/setup.local. When this landmark is found relative to VPATH\nrelative to the executable, Python assumes it is running in a source\ntree and generates a different default sys.path. This code remains in\nrelease builds, so that release-ready builds can be built in-tree.\n\nOn Windows, since builds are written to 'PCbuild/', the value of\nVPATH is set to '..\\..', which results in a landmark of\n'..\\..\\Modules\\setup.local'. This path is outside the install directory\nof Python, and may have different permissions, potentially allowing a\nlow-privilege user to create the landmark and an alternative `Lib`\nfolder that will be discovered by an otherwise restricted install.\n\nSuch a setup occurs with the legacy default install location for all\nusers (in the now superseded EXE installer), due to how Windows allows\nall users to create folders in the root directory of their OS drive.\n\nOur recommended mitigation on Windows is to migrate away from the\nlegacy installer and use the new [Python install\nmanager](https://www.python.org/downloads/latest/pymanager/) to install\nfor the current user. Installs where the directory two levels above the\nPython installation directory have equivalent permissions are unaffected\n(in general, a per-user install cannot be modified at all by other\nusers, removing any escalation of privilege risk, and could be directly\nmodified by a privileged user, making the potential tampering\nirrelevant). Alternative mitigations might include preemptively creating\nand restricting access to a `Modules` directory. Be aware that only 3.13\nand 3.14 will receive updated legacy installers - earlier fixes are only\nprovided as sources.\n\nPlatforms other than Windows allow VPATH to be overridden, but as they\ndon't usually use a separated directory in the build for binaries, are\nunlikely to have a landmark reference outside of the install directory.\n\nThe landmark detection involving VPATH is a fallback for when a more\nspecific landmark - .\\pybuilddir.txt - is absent, and was included for\ncompatibility. Future releases of Python will no longer include the\nfallback, and so builds will need to generate or preserve the\npybuilddir.txt file in order to work in-tree. This landmark file has\nbeen generated on Windows since 3.11, and on other platforms for longer.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          6
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "872038377db2e170e0e140b5f8aaedf636b3fbf5"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "03ab7b44788bfd6b8927e16bcdbd025aa08dce06"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          15
+        ],
+        "commits": [
+          "16c40f944b7bff724a403cf4902763d095bb4b2a"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          7
+        ],
+        "commits": [
+          "b93d6d3399adbd3a5037b6b92fc3587c85ac5d56"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "a86de0bc236fbb9452f98998fc8437e9fca35700"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": [
+      [
+        3,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "PSF-2026-29",
+    "cve": "CVE-2026-0864",
+    "published": "2026-06-23T17:42:01.947000+00:00",
+    "modified": "2026-08-11T00:24:41.919000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 4.1,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/143927",
+      "issue_number": "143927"
+    },
+    "details": "When using the \"configparser\" module to write configuration files\ncontaining multi-line text values with carriage return characters (\\r) the\nresulting file could be injected with unexpected keys and values if the\nattacker controls the written value.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          6
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "12dcbd74d3563016a8cb8c47e4898889f34f74dd"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "274de100bbf4345bd0c23ef5b446722e9e636908"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "db4a157c790479710a1a840d7937c5c815a6f8b6"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          15
+        ],
+        "commits": [
+          "aaf850fd333cd89e9aada03d92aaa788a6cb1bb8"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          7
+        ],
+        "commits": [
+          "71f2e02a52d47417a6fd69f456346cd8aa7aca98"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "0adb386f6e68eb2e73d32e19f235d012df009528"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-30",
+    "cve": "CVE-2026-11940",
+    "published": "2026-06-23T16:04:17.321000+00:00",
+    "modified": "2026-08-11T00:24:27.035000+00:00",
+    "severity": {
+      "name": "HIGH",
+      "score": 7.8,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/151558",
+      "issue_number": "151558"
+    },
+    "details": "tarfile.extractall() with the 'data' or 'tar'\n filter could be bypassed by a crafted archive where a hardlink \nreferences a symlink stored at a deeper name than the hardlink itself.\u00a0 \nThe extraction fallback validated the symlink at it's archived location \nbut recreated it at the hardlink's shallower\npath, letting a relative\n target the filter judged contained escape the destination directory.\u00a0 \nThis allowed a malicious tar archive to create a symlink pointing \noutside the destination, enabling out-of-destination file reads or \nwrites. This was an incomplete fix of CVE-2025-4330.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          6
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "0f852b3f07dd8e71e40326a51c02afbf16a42cc5"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "be13e86f6b9788a6f4d0419dffef72cbae5865c9"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "e5fdbd8d5aa923bd9111b112ea73bd6ec7c47877"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          15
+        ],
+        "commits": [
+          "771d12dda5140313db0ac550292987975651bbde"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          7
+        ],
+        "commits": [
+          "79c06bd5c6afa3c440d50faf7ee1b147c8832b4c"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "672825e2f36a57e173959b0d9d409d4560dab8df"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-31",
+    "cve": "CVE-2026-11972",
+    "published": "2026-06-23T22:02:45.434000+00:00",
+    "modified": "2026-08-05T00:37:50.673000+00:00",
+    "severity": {
+      "name": "HIGH",
+      "score": 8.2,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/151981",
+      "issue_number": "151981"
+    },
+    "details": "When using the \"tarfile\" module with a file opened in \"streaming mode\" (mode=\"r|\") the tarfile module did not properly handle EOF, making archive parsing take exponentially longer.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          6
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "eb63c0f94dfcbea7fda8eab6213818e134d67192"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "7f0dc59c9a70f8f3b4da33d7c4a2ba552a7acc21"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "f5e2776ff0383a902c12acf2b703e7e951fc8438"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          15
+        ],
+        "commits": [
+          "3f031d431f80668e14f3bc066bbf4369cd9281b9"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          7
+        ],
+        "commits": [
+          "e86666c9dd256d52d0fbef6feb1ea4a51768fdec"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "4ce6bf7c8aa7725828a38981c306f214c1f29365"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-32",
+    "cve": "CVE-2026-4360",
+    "published": "2026-06-30T14:45:35.601000+00:00",
+    "modified": "2026-08-05T00:36:54.743000+00:00",
+    "severity": {
+      "name": "LOW",
+      "score": 2,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/151987",
+      "issue_number": "151987"
+    },
+    "details": "In the Tarfile.extract() function, the filter parameter is not passed properly when extracting hardlinks. An affected system that extracts content from untrusted tar files could end up writing files with an unexpected uid/gid despite the user passing filter='data' to the extract() function.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          6
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "cf23b9153181062150d061468b6d24af33fe214f"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "d2b2f5eacab4dd48446b63340613b05dcbbf0b44"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "0367912be336348b30572f8029cec4a282782d92"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          15
+        ],
+        "commits": [
+          "eee3ddf0ca10283cc7fea724aae9cd8665f8d15e"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          7
+        ],
+        "commits": [
+          "5e0ef3f1afe892e4f64eb83368db57ac4c40cba0"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "7b57e8d51446297b8c7c482d224bc5f1938e4301"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-33",
+    "cve": "CVE-2026-15308",
+    "published": "2026-07-09T17:10:57.317000+00:00",
+    "modified": "2026-08-11T00:23:59.064000+00:00",
+    "severity": {
+      "name": "HIGH",
+      "score": 8.7,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/153030",
+      "issue_number": "153030"
+    },
+    "details": "The incremental HTML parser (html.parser.HTMLParser) allows for CPU\ndenial-of-service through repeated unterminated markup declarations when\nprocessing uncontrolled data.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          6
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "1e7956f1a722df9aabc509c30f8fbdc3a2b4fdc7"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "c2390b9376e35a701ed3acc597b8fc87546c9b00"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "785df8f743800661961528970f8598edcd291c14"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          15
+        ],
+        "commits": [
+          "7933f4bf7131aa4140750f9404f5de0aa2969ced"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          7
+        ],
+        "commits": [
+          "07efb08123ba9367a7107325adb9d5626dca1ca9"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "e9f92ac0b298292e7ff998e52cb8ccacfb27a0bd"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-34",
+    "cve": "CVE-2026-6879",
+    "published": "2026-07-28T13:46:30.650000+00:00",
+    "modified": "2026-08-11T00:22:31.120000+00:00",
+    "severity": {
+      "name": "LOW",
+      "score": 2,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/152674",
+      "issue_number": "152674"
+    },
+    "details": "`Element.findall()` and fully-consumed `Element.iterfind()` exhibit `O(n^2)` time complexity when using XPath index predicates (e.g. `[1]`, `[last()]`, `[last()-N]`) on XML documents with many same-tag siblings. `Element.find()` is only affected when the first match is near the end\u00a0 of the sibling list, such as with `[last()]` or `[last()-N]`;\u00a0 `.//item[1]` short-circuits after the first match.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          6
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "037965c00a427cba5c05447efadc67c51a492e85"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "0583f24ae678993e3f7939f51ad5bcae5ad9dc70"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "96510a3758f4a075f43223afdee3b6ee1a7a7f02"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          15
+        ],
+        "commits": [
+          "390337b8ba1658833fdef379e1739c9f9533a8db"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          7
+        ],
+        "commits": [
+          "cb409342a19f25656f62e679f8bac265fe1442c3"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "02c08e6b747ac43d0d866a4ffa916bedf3423f81"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-35",
+    "cve": "CVE-2026-18503",
+    "published": "2026-08-10T13:45:31.618000+00:00",
+    "modified": "2026-08-12T00:27:53.702000+00:00",
+    "severity": {
+      "name": "LOW",
+      "score": 2.4,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/98820",
+      "issue_number": "98820"
+    },
+    "details": "Attacker-controlled CSV samples can trigger super-linear \nregular-expression work during dialect sniffing and consume significant \nCPU when applications pass unbounded input to csv.Sniffer.sniff().",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          6
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          21
+        ],
+        "commits": [
+          "fd78b565d7c326f96ae903ab945b47f35d829cf4"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          16
+        ],
+        "commits": [
+          "b09a67a20c464f8288c9f9a6b9c7082a74560024"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          14
+        ],
+        "commits": [
+          "063d4555c94ef412c731527dbf30193327f2ee82"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          15
+        ],
+        "commits": [
+          "b30c7fa9edd921a118f286e9f90f560777fa693b"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          7
+        ],
+        "commits": [
+          "89f29c760c02774b099ddd6863268eb13fa3946a"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "476fb09cdb0d73e645849d98c610e7e5697ce7c9"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-36",
+    "cve": "CVE-2026-15806",
+    "published": "2026-08-18T15:50:57.983000+00:00",
+    "modified": "2026-10-01T00:45:35.398000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 6,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/155694",
+      "issue_number": "155694"
+    },
+    "details": "The HTTPPasswordMgr class in the urllib.request module, along with its subclasses HTTPPasswordMgrWithDefaultRealm and HTTPPasswordMgrWithPriorAuth, did not take the URL scheme into account when matching stored credentials against a requested URL. Credentials added for an https:// URL were also used for requests to the same host over http://, so an attacker able to redirect or downgrade a client to plain HTTP (for example, via an HTTPS-to-HTTP redirect or an on-path position) could capture credentials in cleartext. Credentials added for http:// URLs could likewise be sent over https://.\n\nCredential matching is now scoped by URL scheme. Credentials registered with a URL that includes a scheme are only used for requests with the same scheme. Credentials registered with a bare authority (such as example.com or example.com:8080) continue to match any scheme, preserving compatibility with existing code, including proxy authentication.\n\nUsers who cannot upgrade immediately can mitigate by ensuring that applications never make plain http:// requests to hosts for which credentials are registered, for example by not following redirects to http:// URLs.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          21
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          7
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          22
+        ],
+        "commits": [
+          "dac88d8615078c55f1304ea4c7a2d822700d4e5a"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          17
+        ],
+        "commits": [
+          "95355ee3a8e1d3c3d4858d1973aa42a9b91a2801"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          15
+        ],
+        "commits": [
+          "851cf9a7142ecbdd39f831055533f58284ad2bcc"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          16
+        ],
+        "commits": [
+          "a2773a34183b7d94a243bb98fd658926cc5348ce"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          8
+        ],
+        "commits": [
+          "a0d023fbd23773e24b35d8368789470e22cda5d8"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "641be42bb07921ba0f8bffe228b1dc706b092ef6"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-37",
+    "cve": "CVE-2026-17084",
+    "published": "2026-08-18T13:57:31.876000+00:00",
+    "modified": "2026-10-01T00:45:22.922000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 6,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/155292",
+      "issue_number": "155292"
+    },
+    "details": "The \"stringprep\" module didn't process characters from RFC 3454 tables \nB.2 or B.3 correctly: the latest Unicode codepoint attributes were used \ninstead of the specified Unicode 3.2.0. This behavior would cause \nmismatches when processing domain names using IDNA 2003 (the \"idna\" \ncodec) and the in_table_b2() function of the \"stringprep\" module. This \nonly affects domain names containing characters that were not previously\n registered or had their Unicode attributes such as case-folding \nbehavior updated since Unicode 3.2.0.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          21
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          7
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          22
+        ],
+        "commits": [
+          "d397a4979cfc80a8cd6c73838aa10e9c8cf5ef72"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          17
+        ],
+        "commits": [
+          "69f92ebaec681e9149dfd70fd02d4ed52d2a6296"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          15
+        ],
+        "commits": [
+          "c016c2535b74227fddf2cf7334dbfead6c930214"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          16
+        ],
+        "commits": [
+          "c28b121a4f0b975937c8b5a1b4934bb361d84296"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          8
+        ],
+        "commits": [
+          "1e54caa096678a38afcabecabb1ff72400dd6bae"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "5181304bcec9cfc3c15311741c9154cdff2e3fd7"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-38",
+    "cve": "CVE-2026-19672",
+    "published": "2026-08-19T15:24:08.616000+00:00",
+    "modified": "2026-08-19T15:24:08.616000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 6.3,
+      "version": "4.0"
+    },
+    "issue": null,
+    "details": "The tarfile module's tar and data\n extraction filters created directories outside the destination for \nmembers whose name leaves the destination and returns to it, such as ../evil/../dest/sub/file. The containment check used the resolved path, but intermediate directories were created from the name as given.\n\nOnly\n empty directories are created outside the destination. Member contents \nare still extracted inside it. To return to the destination the member's\n name must contain the destination directory's own final component, so \nextraction into a secure randomised directory is not affected.\n\nThis affects POSIX platforms only. On Windows, .. components are collapsed before the path reaches the filesystem, so the directories outside the destination are never created.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          15,
+          0
+        ],
+        [
+          3,
+          15,
+          3
+        ]
+      ]
+    ],
+    "fixed_in": [],
+    "fixed_but_not_released": [],
+    "fixes_pending": [
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        3,
+        14
+      ],
+      [
+        3,
+        15
+      ]
+    ]
+  },
+  {
+    "id": "PSF-2026-39",
+    "cve": "CVE-2026-15310",
+    "published": "2026-08-25T15:07:58.054000+00:00",
+    "modified": "2026-10-01T00:45:52.952000+00:00",
+    "severity": {
+      "name": "LOW",
+      "score": 2.1,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/156002",
+      "issue_number": "156002"
+    },
+    "details": "When decompressing crafted zip files using the bzip/LZMA/Zstandard \n\ncompressions, Python could use an attacker-controlled size to \n\npre-allocate memory, possibly resulting in memory exhaustion.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          21
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          7
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          22
+        ],
+        "commits": [
+          "c2bfbcdd1a11690507a10bc0998f95b8dc6b6fac"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          17
+        ],
+        "commits": [
+          "6257029de42ef89b67f3d20137de87d43e197530"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          15
+        ],
+        "commits": [
+          "09a2e7e6678b4f65449e7ad8f112c48f944591e2"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          16
+        ],
+        "commits": [
+          "dcdd406ddbfc4cb29b24c3df17cbabe21d316ce1"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          8
+        ],
+        "commits": [
+          "31980e84b9a708424a0a1dfecde3fc991e313f89",
+          "9d167992b59cf5e23c66b9ed742b13f5925f7d70"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "1b424c0178a01e155fd0267dc28a8fc1159b33a8",
+          "f507e6946a3194e83e1d7b8ee6e14567175e46de"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-40",
+    "cve": "CVE-2026-87910",
+    "published": "2026-09-11T17:27:04.339000+00:00",
+    "modified": "2026-10-02T00:35:07.049000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 5.7,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/157265",
+      "issue_number": "157265"
+    },
+    "details": "When tarfile extracts a link on a system that doesn't support links, it falls back to extracting a member from the archive. In this case, the filter function is run twice: once for the extracted member, and once with name set to the location of the link. For one of the calls, the return value was ignored. Instead, the member should be skipped if either call returns None.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          21
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          8
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          22
+        ],
+        "commits": [
+          "c1f106d240c4ffcb3608ed0a20e8aba6c865f6d3"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          17
+        ],
+        "commits": [
+          "2eb0c2f1dc71847731b6ab30aebefd058d482a7f"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          15
+        ],
+        "commits": [
+          "764fd0af8d9e19d3684a58d2e58bf770f0605036"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          16
+        ],
+        "commits": [
+          "9c17bace90f88dfba6d0e2fe23c8e7ae35f83955"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          9
+        ],
+        "commits": [
+          "a4919937a4e1e69a0d178909c6f20557eca5d1d0"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "3105a3498aaf681ce128cf5baf83c2e5574267c5"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-41",
+    "cve": "CVE-2026-82049",
+    "published": "2026-09-14T19:14:03.873000+00:00",
+    "modified": "2026-10-11T00:39:42.376000+00:00",
+    "severity": {
+      "name": "HIGH",
+      "score": 8.4,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/157190",
+      "issue_number": "157190"
+    },
+    "details": "In CPython 3.13 and earlier, the tarfile\u00a0module's data\u00a0and tar extraction filters are vulnerable to crafted archives containing a hard link to a symbolic link. Such archives may cause extraction to modify the permissions or modification time of a file outside the destination directory, or expose the contents of that file within the extracted tree.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          21
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          15
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          22
+        ],
+        "commits": [
+          "197663d63afed27f66e10e23c194e8a634e60913"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          17
+        ],
+        "commits": [
+          "28f315486b3da0352b9a1de1c3c97f4127ba4771"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          15
+        ],
+        "commits": [
+          "cc1689830c6b9aaddded2fb9f2fe8116867e2c0e"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          16
+        ],
+        "commits": [
+          "b8f23e307097552eaea2604383a12ab280520d0d"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "commits": [
+          "5a57248b22ad3b9aafcaaadae2c304a1923daeca"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          8
+        ],
+        "commits": [
+          "c66df4e70435d257fd488b35ea129c6f317433a8"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          1
+        ],
+        "commits": [
+          "cccc7ec30212dba2abef53ce4a2bed112ddb690c"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-42",
+    "cve": "CVE-2026-12345",
+    "published": "2026-09-29T17:46:01.811000+00:00",
+    "modified": "2026-10-26T00:36:23.425000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 5.9,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/157579",
+      "issue_number": "157579"
+    },
+    "details": "The cleanup of tempfile.TemporaryDirectory is vulnerable to a race condition. An attacker who can modify the tree during cleanup can replace a directory with a symbolic link, causing files outside of the temporary directory to be deleted or have their permissions and file flags reset, with the privileges of the process performing the cleanup. Note that platforms where shutil.rmtree.avoids_symlink_attacks is false, remain affected, and file flags may still be reset outside of the tree on all platforms.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          17
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          8
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          12,
+          15
+        ],
+        "commits": [
+          "458e7134a5af7f86aee9d21b51cf499b41aa4420",
+          "e1f3590f155c6d66007e958c98c9d69316551993"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          16
+        ],
+        "commits": [
+          "c39b52d00b42200aaadff679e2fe3f1006d57c58"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          18
+        ],
+        "commits": [
+          "0478b52788117db4b831b3efd648f56b777628aa"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          9
+        ],
+        "commits": [
+          "58ed0259cae509a19138795df302fe60b544dc74"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "06ef3d43fdaf4da97af12fa694b4886092c4b970"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": [
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ]
+    ]
+  },
+  {
+    "id": "PSF-2026-43",
+    "cve": "CVE-2026-19445",
+    "published": "2026-09-30T16:16:04.923000+00:00",
+    "modified": "2026-10-01T00:44:57.647000+00:00",
+    "severity": {
+      "name": "CRITICAL",
+      "score": 9.2,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/156293",
+      "issue_number": "156293"
+    },
+    "details": "A remote, unauthenticated TLS client can make a server crash or call\nthrough a freed pointer if its sni_callback assigns a different context to\nSSLSocket.context (the documented way to select a certificate per server\nname) and nothing else keeps the original ssl.SSLContext alive. Typical\ncases are servers that create an SSLContext per connection or replace it\nwhile connections are open; servers that wrap their listening socket with\nit are not affected.\n\n\nMitigation: keep a reference to every SSLContext that sets sni_callback for\nthe lifetime of the server. TLS clients are not affected.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          21
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          7
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          22
+        ],
+        "commits": [
+          "ec44b5a3258cbda947d5e07242ee562ed05ef24b"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          17
+        ],
+        "commits": [
+          "b12968cefe69ca1dcb8606c832ff73ee7dbf4ba8"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          15
+        ],
+        "commits": [
+          "46133cd57d309652139ada74014aca7665ac552b"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          16
+        ],
+        "commits": [
+          "d8717ed01717a9641686e6e6f83f0ab8af235e2c"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          8
+        ],
+        "commits": [
+          "cd7e51e7d4563866fbaa1e2521ae69b45daf3698"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "63fab143d94cafae71850831acfb52041ba44af7"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-44",
+    "cve": "CVE-2026-19553",
+    "published": "2026-09-30T16:17:39.368000+00:00",
+    "modified": "2026-10-01T00:44:45.229000+00:00",
+    "severity": {
+      "name": "HIGH",
+      "score": 7.6,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/156793",
+      "issue_number": "156793"
+    },
+    "details": "ssl.SSLContext.wrap_bio() didn't require the server_hostname argument\nto not be None if ssl.SSLContext.check_hostname was set. Due to a\nmissing parameter check in SSLObject, if the server_hostname argument\nisn't supplied then hostname verification would be silently skipped.\n\n\nThis defect could lead to programs where certificate hostname verification\n*appeared* to be succeeding with SSLContext.check_hostname = True and no\nValueError being raised due to misconfiguration.\n\n\nIf the program passes a server_hostname value that isn't an empty string\nor None to any of these APIs then certificate hostname verification\nproceeds as expected and the program is not affected by this vulnerability.\n\n\nMitigating this vulnerability doesn't require updating Python or applying\nthe patch. To mitigate, pass a valid non-None and non-empty\nserver_hostname value to SSLContext.wrap_bio(),\nasyncio.create_connection(), or asyncio.loop.start_tls() and\ncertificate hostname verification will proceed as expected. Upgrading to\nthe latest version of Python or applying the patch only changes the\nbehavior from silently skipping hostname verification to raising a\nValueError, similar to SSLContext.wrap_socket(), when server_hostname\nisn't supplied.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          21
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          14
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          7
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          10,
+          22
+        ],
+        "commits": [
+          "5867d4e4ae6d1062352baf6b497a4026e8578ccf"
+        ]
+      },
+      {
+        "version": [
+          3,
+          11,
+          17
+        ],
+        "commits": [
+          "bdebbf9b366ec91e9cd9daa0b3510c9e84b60b80"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          15
+        ],
+        "commits": [
+          "869069d52ce0efab2f8c38197e92cdaaa312f1ed"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          16
+        ],
+        "commits": [
+          "f4e43ba525187282f2011da0e6ffc0d2b08d8062"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          8
+        ],
+        "commits": [
+          "966bf426d0b6c31c1b0a255ff14a17143a466ced"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          0
+        ],
+        "commits": [
+          "641390146a16a38e6701923f4ee4f1940ae77082"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": []
+  },
+  {
+    "id": "PSF-2026-45",
+    "cve": "CVE-2026-114583",
+    "published": "2026-10-22T20:57:36.019000+00:00",
+    "modified": "2026-10-26T00:37:13.342000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 6.9,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/160097",
+      "issue_number": "160097"
+    },
+    "details": "tarfile.tar_filter could be bypassed using crafted link entries, including symlinks with empty or directory-like names, to redirect later archive members outside the intended extraction directory. This allowed a malicious tar archive to cause tarfile.extractall() with filter=\"tar\" to write files outside the destination directory, subject to the permissions of the extracting process.\n\nThis is the tarfile.tar_filter counterpart of CVE-2026-7774, which covered tarfile.data_filter.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          17
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          17
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          9
+        ]
+      ],
+      [
+        [
+          3,
+          15,
+          0
+        ],
+        [
+          3,
+          15,
+          1
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          11,
+          18
+        ],
+        "commits": [
+          "bc93f8ad4c4a0f92d184ec8fccc8ff8a651dcec2"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          16
+        ],
+        "commits": [
+          "f4401da82e2baec5dab06cf070fbca77d53220f0"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          18
+        ],
+        "commits": [
+          "04d8fca7da2cf3ebc0881fec8a53a1330c3b665d"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          10
+        ],
+        "commits": [
+          "0901ad4ffb22605f12b705d1c1197f0a01f0ba0b"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          2
+        ],
+        "commits": [
+          "c6ada40177436e4e2533a7b252082b5f0c043477"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": [
+      [
+        3,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "PSF-2026-46",
+    "cve": "CVE-2026-115557",
+    "published": "2026-10-24T14:15:14.283000+00:00",
+    "modified": "2026-10-25T00:39:26.520000+00:00",
+    "severity": {
+      "name": "CRITICAL",
+      "score": 9.4,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/160040",
+      "issue_number": "160040"
+    },
+    "details": "Python has added a denylist for known compromised certificates to the \"ssl\" module to ensure user safety even without certificate revocation configured. Known compromised certificates will automatically be rejected regardless of the SSLContext policy configuration.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          17
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          17
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          9
+        ]
+      ],
+      [
+        [
+          3,
+          15,
+          0
+        ],
+        [
+          3,
+          15,
+          1
+        ]
+      ]
+    ],
+    "fixed_in": [
+      {
+        "version": [
+          3,
+          11,
+          18
+        ],
+        "commits": [
+          "af52b41afa4330fb38583db553631baa2f122f90",
+          "e4f63e65a93cf44c14274aa987e644b8c003625e"
+        ]
+      },
+      {
+        "version": [
+          3,
+          12,
+          16
+        ],
+        "commits": [
+          "a17d9ef549008133eadf20689b1f4787902efe5b",
+          "e4500d8a437ee5b988a5410cb9b59d177aa01370"
+        ]
+      },
+      {
+        "version": [
+          3,
+          13,
+          18
+        ],
+        "commits": [
+          "48d9b2712cd52206c7a5882d0fdca4863ed65e93",
+          "98f0e4ed349f370dc8a00366da1a9797e11c9ed5"
+        ]
+      },
+      {
+        "version": [
+          3,
+          14,
+          10
+        ],
+        "commits": [
+          "c7fd7edf7e0d122a3973cf676fae21b6aaa650a8",
+          "e9bf2cf84eebf838a1edaa1c648c2b36345b99d3"
+        ]
+      },
+      {
+        "version": [
+          3,
+          15,
+          2
+        ],
+        "commits": [
+          "21a50891ab4be2e9955239e625ae2b40c6b1854d",
+          "36cd295f32fc9ba19399e01abee91231440a41dd"
+        ]
+      }
+    ],
+    "fixed_but_not_released": [],
+    "fixes_pending": [
+      [
+        3,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "PSF-2026-47",
+    "cve": "CVE-2026-103995",
+    "published": "2026-10-27T19:58:52.521000+00:00",
+    "modified": "2026-10-28T00:33:14.944000+00:00",
+    "severity": {
+      "name": "LOW",
+      "score": 2,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/150751",
+      "issue_number": "150751"
+    },
+    "details": "Response body and chunk parsing would handle non-hex or negative integers incorrectly which could result in misinterpreting HTTP response contents.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          15,
+          0
+        ],
+        [
+          3,
+          15,
+          3
+        ]
+      ]
+    ],
+    "fixed_in": [],
+    "fixed_but_not_released": [],
+    "fixes_pending": [
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        3,
+        14
+      ],
+      [
+        3,
+        15
+      ]
+    ]
+  },
+  {
+    "id": "PSF-2026-48",
+    "cve": "CVE-2026-116566",
+    "published": "2026-10-29T17:45:47.583000+00:00",
+    "modified": "2026-10-30T00:31:35.068000+00:00",
+    "severity": {
+      "name": "MEDIUM",
+      "score": 5.3,
+      "version": "4.0"
+    },
+    "issue": {
+      "type": "github",
+      "url": "https://github.com/python/cpython/issues/160898",
+      "issue_number": "160898"
+    },
+    "details": "socket.getaddrinfo() previously accepted null bytes within *host* and *port* parameters which can cause the values to be silently truncated.",
+    "affected_versions": [
+      [
+        [
+          3,
+          10,
+          0
+        ],
+        [
+          3,
+          10,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          11,
+          0
+        ],
+        [
+          3,
+          11,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0
+        ],
+        [
+          3,
+          12,
+          16
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          0
+        ],
+        [
+          3,
+          13,
+          18
+        ]
+      ],
+      [
+        [
+          3,
+          14,
+          0
+        ],
+        [
+          3,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          15,
+          0
+        ],
+        [
+          3,
+          15,
+          3
+        ]
+      ]
+    ],
+    "fixed_in": [],
+    "fixed_but_not_released": [],
+    "fixes_pending": [
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        3,
+        14
+      ],
+      [
+        3,
+        15
       ]
     ]
   }
