@@ -79,4 +79,7 @@ def get_severity(cve_data: dict) -> Severity | None:
     assert severity_name is not None
     assert severity_score is not None
     assert version is not None
+    if severity_name == "NONE":
+        # A 0.0 score (e.g. CVE-2026-3479) is treated the same as no rating
+        return None
     return Severity(name=severity_name, score=severity_score, version=version)

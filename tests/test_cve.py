@@ -142,3 +142,23 @@ def test_get_severity():
     assert severity.name == "LOW"
     assert severity.score == 1.9
     assert severity.version == "4.0"
+
+
+def test_get_severity_none():
+    cve_data = {
+        "containers": {
+            "cna": {
+                "metrics": [
+                    {
+                        "cvssV4_0": {
+                            "baseSeverity": "NONE",
+                            "baseScore": 0,
+                            "version": "4.0",
+                        }
+                    }
+                ]
+            }
+        }
+    }
+
+    assert get_severity(cve_data) is None
