@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22T13:26:09+00:00",
+  "last_updated": "2026-12-22T22:50:36+00:00",
   "versions": [
     {
       "version": [
@@ -12,22 +12,13 @@
           15,
           3
         ],
-        "status": "SAFE"
+        "status": "MEDIUM"
       },
       "is_affected": true,
-      "total_advisories": 6,
-      "last_published": "2026-10-29T17:45:47.583000+00:00",
+      "total_advisories": 13,
+      "last_published": "2026-12-11T14:47:39.899000+00:00",
       "ranges_by_status": {
-        "SAFE": [
-          {
-            "start": [
-              3,
-              15,
-              3
-            ],
-            "end": null
-          }
-        ],
+        "SAFE": [],
         "LOW": [],
         "MEDIUM": [
           {
@@ -36,7 +27,11 @@
               15,
               2
             ],
-            "end": null
+            "end": [
+              3,
+              15,
+              3
+            ]
           }
         ],
         "HIGH": [],
@@ -67,13 +62,15 @@
           14,
           11
         ],
-        "status": "SAFE"
+        "status": "MEDIUM"
       },
       "is_affected": true,
-      "total_advisories": 47,
-      "last_published": "2026-10-29T17:45:47.583000+00:00",
+      "total_advisories": 55,
+      "last_published": "2026-12-11T14:47:39.899000+00:00",
       "ranges_by_status": {
-        "SAFE": [
+        "SAFE": [],
+        "LOW": [],
+        "MEDIUM": [
           {
             "start": [
               3,
@@ -83,8 +80,7 @@
             "end": null
           }
         ],
-        "LOW": [],
-        "MEDIUM": [
+        "HIGH": [
           {
             "start": [
               3,
@@ -94,7 +90,6 @@
             "end": null
           }
         ],
-        "HIGH": [],
         "CRITICAL": [
           {
             "start": [
@@ -125,8 +120,8 @@
         "status": "MEDIUM"
       },
       "is_affected": true,
-      "total_advisories": 65,
-      "last_published": "2026-10-29T17:45:47.583000+00:00",
+      "total_advisories": 72,
+      "last_published": "2026-12-11T14:47:39.899000+00:00",
       "ranges_by_status": {
         "SAFE": [],
         "LOW": [],
@@ -171,8 +166,8 @@
         "status": "MEDIUM"
       },
       "is_affected": true,
-      "total_advisories": 77,
-      "last_published": "2026-10-29T17:45:47.583000+00:00",
+      "total_advisories": 84,
+      "last_published": "2026-12-11T14:47:39.899000+00:00",
       "ranges_by_status": {
         "SAFE": [],
         "LOW": [],
@@ -217,8 +212,8 @@
         "status": "HIGH"
       },
       "is_affected": true,
-      "total_advisories": 84,
-      "last_published": "2026-10-29T17:45:47.583000+00:00",
+      "total_advisories": 91,
+      "last_published": "2026-12-11T14:47:39.899000+00:00",
       "ranges_by_status": {
         "SAFE": [],
         "LOW": [],
@@ -263,8 +258,8 @@
         "status": "CRITICAL"
       },
       "is_affected": true,
-      "total_advisories": 89,
-      "last_published": "2026-10-29T17:45:47.583000+00:00",
+      "total_advisories": 96,
+      "last_published": "2026-12-11T14:47:39.899000+00:00",
       "ranges_by_status": {
         "SAFE": [],
         "LOW": [],
