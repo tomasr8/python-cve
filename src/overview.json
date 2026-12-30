@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30T04:38:48+00:00",
+  "last_updated": "2026-12-30T13:38:31+00:00",
   "versions": [
     {
       "version": [
@@ -15,8 +15,8 @@
         "status": "MEDIUM"
       },
       "is_affected": true,
-      "total_advisories": 13,
-      "last_published": "2026-12-11T14:47:39.899000+00:00",
+      "total_advisories": 14,
+      "last_published": "2026-12-29T18:24:31.116000+00:00",
       "ranges_by_status": {
         "SAFE": [],
         "LOW": [],
@@ -65,8 +65,8 @@
         "status": "MEDIUM"
       },
       "is_affected": true,
-      "total_advisories": 55,
-      "last_published": "2026-12-11T14:47:39.899000+00:00",
+      "total_advisories": 56,
+      "last_published": "2026-12-29T18:24:31.116000+00:00",
       "ranges_by_status": {
         "SAFE": [],
         "LOW": [],
@@ -120,8 +120,8 @@
         "status": "MEDIUM"
       },
       "is_affected": true,
-      "total_advisories": 72,
-      "last_published": "2026-12-11T14:47:39.899000+00:00",
+      "total_advisories": 73,
+      "last_published": "2026-12-29T18:24:31.116000+00:00",
       "ranges_by_status": {
         "SAFE": [],
         "LOW": [],
@@ -166,8 +166,8 @@
         "status": "MEDIUM"
       },
       "is_affected": true,
-      "total_advisories": 84,
-      "last_published": "2026-12-11T14:47:39.899000+00:00",
+      "total_advisories": 85,
+      "last_published": "2026-12-29T18:24:31.116000+00:00",
       "ranges_by_status": {
         "SAFE": [],
         "LOW": [],
@@ -212,8 +212,8 @@
         "status": "HIGH"
       },
       "is_affected": true,
-      "total_advisories": 91,
-      "last_published": "2026-12-11T14:47:39.899000+00:00",
+      "total_advisories": 92,
+      "last_published": "2026-12-29T18:24:31.116000+00:00",
       "ranges_by_status": {
         "SAFE": [],
         "LOW": [],
@@ -258,8 +258,8 @@
         "status": "CRITICAL"
       },
       "is_affected": true,
-      "total_advisories": 96,
-      "last_published": "2026-12-11T14:47:39.899000+00:00",
+      "total_advisories": 97,
+      "last_published": "2026-12-29T18:24:31.116000+00:00",
       "ranges_by_status": {
         "SAFE": [],
         "LOW": [],
